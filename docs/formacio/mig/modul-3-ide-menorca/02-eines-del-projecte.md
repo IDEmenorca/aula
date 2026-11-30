@@ -19,12 +19,10 @@ directes a eines d'altres administracions.
   altres → MUIB**) i també fes zoom damunt Menorca.
 - [ ] 5. Navega pel mapa i fixa't quina informació hi ha. A una de les
   funcionalitats més interessants de què disposa el mapa s'hi accedeix amb
-  aquest botó.
+  aquest botó ![Botó Buffer del MUIB](img/02-boto-buffer.png){ .icona }
+  (**Buffer**).
 - [ ] 6. Fes-lo servir per descobrir els plànols disponibles en un punt
   determinat dels instruments de planejament.
-
-!!! note "Captura pendent"
-    La icona del botó del MUIB del pas 5.
 
 El projecte IDE Menorca té quatre grans blocs d'eines: El visor genèric, que és
 la més utilitzada de totes amb molta diferència
@@ -45,7 +43,8 @@ i el de mapes d'usuari).
 - [ ] 1. Obre el portal del projecte IDE Menorca (<https://ide.cime.es>).
 - [ ] 2. Busca l'eina de Mapes d'usuari. Registra't si no estàs registrat i
   accedeix.
-- [ ] 3. Crea tres categories (botó verd d'etiquetes).
+- [ ] 3. Crea tres categories (botó verd d'etiquetes
+  ![Botó verd d'etiquetes de Mapes d'usuari](img/02-boto-etiquetes.png){ .icona }).
 - [ ] 4. Crea un punt com a mínim per a cada categoria.
 - [ ] 5. Fes una captura de pantalla i aferra-la a la **plantilla de
   resultats**.
