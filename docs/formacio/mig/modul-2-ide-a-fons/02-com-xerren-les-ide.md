@@ -1,11 +1,11 @@
 # 2.2. Com xerren les IDE entre elles
 
-Per parlar entre elles, les IDE fan fent servir un llenguatge comú que anomenem
-serveis web. Un servei web ve a ser com un idioma pensat per a que les màquines
+Per parlar entre elles, les IDE fan servir un llenguatge comú que anomenem
+serveis web. Un servei web ve a ser com un idioma pensat perquè les màquines
 puguin xerrar entre elles.
 
 Hi ha diferents tipus de serveis web i cadascun s'empra per una cosa diferent.
-Els que utilitzem més son els següents:
+Els que utilitzem més són els següents:
 
 - **WMS (web map service).** Serveix per demanar imatges de mapes per a poder
   visualitzar-les sobre la cartografia. També permet consultar els atributs d'un
@@ -15,7 +15,7 @@ Els que utilitzem més son els següents:
   [4.4](../modul-4-visor-generic/04-seleccio-espacial-alfanumerica.md)).
 - **WCS (web coverage service).** Té diferents utilitats però l'empram molt per
   consultar, per exemple, l'altitud d'un punt.
-- **CSW (catalog web service).** Serveix per a consutlar els catàlegs de
+- **CSW (catalogue service for the web).** Serveix per a consultar els catàlegs de
   metadades.
 
 <figure markdown>
@@ -23,7 +23,7 @@ Els que utilitzem més son els següents:
   <figcaption>Els principals serveis web de l'OGC i per a què serveix cadascun.</figcaption>
 </figure>
 
-Quan estàs fent servir el visor de l'IDE menorca constantment el vostre
+Quan estàs fent servir el visor de l'IDE Menorca constantment el teu
 ordinador està fent peticions a múltiples serveis web. Només obrir-lo, de fet,
 ja es fan 60 o 70 peticions a diferents serveis. Va una mica així:
 
@@ -49,7 +49,7 @@ ja es fan 60 o 70 peticions a diferents serveis. Va una mica així:
       invers al que s'han obert. Per exemple layer té fills com name o title.
     - Atributs: Les etiquetes d'obertura poden incloure informació addicional en
       forma de `nom="valor"` (per exemple, `<layer queryable=0>` per assenyalar
-      que aquella capa no es pot consultar GetFeatureInfo sobre aquella capa).
+      que no s'hi poden fer consultes GetFeatureInfo).
 
 ## Exercici: interpretant l'idioma dels ordinadors. Els serveis web
 
@@ -57,7 +57,7 @@ ja es fan 60 o 70 peticions a diferents serveis. Va una mica així:
 - [ ] 2. Carrega la capa de cadastre. Un cop carregada fes clic sobre la 'i' que
   hi ha al costat de la icona d'encendre o apagar la capa al menú de capes
   carregades.
-- [ ] 3. Això que s'ha obert és un xml. Es la resposta que ha fet el servidor
+- [ ] 3. Això que s'ha obert és un xml. És la resposta que ha fet el servidor
   del cadastre a la nostra petició 'GetCapabilities' del seu servei. Analitza
   aquest fitxer XML i mira de respondre les preguntes següents a la
   **plantilla d'exercicis**.
@@ -65,6 +65,6 @@ ja es fan 60 o 70 peticions a diferents serveis. Va una mica així:
     - **Cada quan s'actualitzen les dades de cadastre?**
     - **Quantes capes hi ha en aquest servei?**
     - **En quants sistemes de referència suporta peticions aquest servei?**
-    - **On podriem trucr per demanar alguna cosa o informar d'un error d'aquest
+    - **On podríem trucar per demanar alguna cosa o informar d'un error d'aquest
       servei?**
-    - **Quina són les úniques capes consultable del servei?**
+    - **Quines són les úniques capes consultables del servei?**

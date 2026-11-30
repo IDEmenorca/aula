@@ -1,6 +1,6 @@
 # 2.1. Estructura, origen i motiu de les IDE
 
-En el curs bàsic ja vam veure que el concepte d'Infraestructura de Dades
+En el curs bàsic ja vam veure el concepte d'Infraestructura de Dades
 Espacials, vam descobrir quins elements la componen i vam aprendre que tot
 plegat pren sentit sobretot quan hi ha múltiples administracions o organismes
 que comparteixen dades
@@ -16,8 +16,8 @@ importants. Serà curtet.
 Tot això de les IDE a Europa neix amb la directiva Europea INSPIRE que es va
 promoure des de l'àmbit ambiental. L'objectiu era aconseguir disposar
 d'informació geogràfica de manera àgil i veraç per afrontar els reptes
-ambientals, independentment del límits administratius i de l'organisme que la
-produís. La idea era homologar els canals de les dades geogràfiques per a que
+ambientals, independentment dels límits administratius i de l'organisme que la
+produís. La idea era homologar els canals de les dades geogràfiques perquè
 cada administració faci circular les dades que genera en l'exercici de les
 seves competències.
 
@@ -32,7 +32,7 @@ seves competències.
     peces de puzle de caixes diferents que no encaixaven mai.
 
     Per posar-hi ordre, INSPIRE es basa en **quatre principis que seran
-    obligatoris per a toes les administracions d'Europa** (a Espanya
+    obligatoris per a totes les administracions d'Europa** (a Espanya
     s'apliquen mitjançant la Llei 14/2010, o LISIGE):
 
     - **No duplicar feines:** Si una administració ja ha creat una dada (per
@@ -58,14 +58,14 @@ seves competències.
       els països europeus han de tenir preparats i accessibles per garantir que
       la informació bàsica hi sigui sempre.
 
-<figure markdown>
-  ![Infografia Directiva INSPIRE: conjunts de dades dels annexos. Annex I: sistemes de referència, quadrícules geogràfiques, noms geogràfics, unitats administratives i adreces. Annex II: parcel·les cadastrals, xarxes de transport, hidrografia, llocs protegits i elevacions. Annex III: cobertes terrestres, imatges de satèl·lit, geologia, edificis i sòls](img/01-inspire-annexos.jpg){ .captura }
-  <figcaption>Alguns dels temes dels tres annexos d'INSPIRE.</figcaption>
-</figure>
+    <figure markdown>
+      ![Infografia Directiva INSPIRE: conjunts de dades dels annexos. Annex I: sistemes de referència, quadrícules geogràfiques, noms geogràfics, unitats administratives i adreces. Annex II: parcel·les cadastrals, xarxes de transport, hidrografia, llocs protegits i elevacions. Annex III: cobertes terrestres, imatges de satèl·lit, geologia, edificis i sòls](img/01-inspire-annexos.jpg){ .captura }
+      <figcaption>Alguns dels temes dels tres annexos d'INSPIRE.</figcaption>
+    </figure>
 
 A partir de la directiva INSPIRE s'han anat creant normatives i reglaments a
 nivell Europeu, així com legislació nacional. A Espanya la transposició de la
-directiva INSPIRE és la llei **Llei 14/2010, de 5 de juliol (LISIGE):** *Llei
+directiva INSPIRE és la **Llei 14/2010, de 5 de juliol (LISIGE):** *Llei
 sobre les infraestructures i els serveis d'informació geogràfica a Espanya*. És
 la norma estatal que transposa la Directiva INSPIRE, crea el marc de la
 **IDEE** (*Infraestructura de Datos Espaciales de España*), regula el Consell
@@ -118,7 +118,7 @@ les seves dades sota aquests estàndards.
     | **5. Seguiment i informes** *(Monitoring & Reporting)* | **Decisió d'Execució (UE) 2019/1372** (substitueix la Decisió 2009/442/CE). Obliga a calcular i reportar anualment els indicadors d'estat de la IDE. | *Technical Guidance for the implementation of INSPIRE Monitoring and Reporting* (Defineix les fórmules dels 19 indicadors i el format dels informes anuals). |
 
 Com a resultat del desenvolupament d'aquesta normativa durant els darrers quasi
-20 anys, a España, cada administració ha desenvolupat la seva pròpia IDE de
+20 anys, a Espanya, cada administració ha desenvolupat la seva pròpia IDE de
 manera que sigui capaç d'interoperar amb les altres, i així a cada nivell, cada
 administració aporta la informació que es deriva de l'exercici de les seves
 competències. A Menorca vam publicar el primer portal de cartografia l'any 2008.
@@ -128,13 +128,13 @@ competències. A Menorca vam publicar el primer portal de cartografia l'any 2008
     disposar sempre de les dades actualitzades i poder donar valor afegit a les
     teves dades gràcies a les dades dels altres.
 
-## Exercici: descobrint les diferents IDEs d'Espanya
+## Exercici: descobrint les diferents IDE d'Espanya
 
 - [ ] 1. Obre la pàgina web de la IDEE (<https://www.idee.es/>) localitza el
   visualitzador, accedeix i obre el cadastre.
 - [ ] 2. Obre la pàgina de l'IDEIB (<https://www.caib.es/sites/ideib/ca/inici/>)
-  i fes el mateix. Comparar les imatges.
-- [ ] 3. Per últim obre la pàgina de IDE menorca (<https://ide.cime.es>) i fes
+  i fes el mateix. Compara les imatges.
+- [ ] 3. Per últim obre la pàgina de IDE Menorca (<https://ide.cime.es>) i fes
   el mateix. Busca el cadastre i carrega'l.
 - [ ] 4. Escriu a la **plantilla d'exercicis** quines conclusions n'extreus
   d'aquest exercici.
