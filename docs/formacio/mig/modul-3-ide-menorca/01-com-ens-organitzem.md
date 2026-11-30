@@ -38,7 +38,7 @@ geomàtica i dos tècnics especialistes en dades geogràfiques.
 
 ## Exercici: explorar el portal web IDE Menorca
 
-- [ ] 1. Obre el portal IDE Menorca (<https://ide.cime.es>).
+- [ ] 1. Obre el [portal IDE Menorca](https://ide.cime.es).
 - [ ] 2. Cerca les curiositats i contesta les preguntes següents a la
   **plantilla de resultats**:
 

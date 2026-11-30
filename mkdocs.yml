@@ -80,6 +80,7 @@ extra_css:
 extra_javascript:
   - javascripts/progres.js
   - javascripts/test-avaluacio.js
+  - javascripts/enllacos-externs.js
 
 extra:
   social:

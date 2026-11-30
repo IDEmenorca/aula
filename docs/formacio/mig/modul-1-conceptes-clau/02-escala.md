@@ -80,7 +80,7 @@ fiabilitat de qualsevol mesura o comprovació legal.
 
 ## Exercici: les parets seques i el PTI
 
-Obre el visor de l'IDE Menorca (<https://ide.cime.es/visor>) i segueix els passos i
+Obre el [visor de l'IDE Menorca](https://ide.cime.es/visor) i segueix els passos i
 contesta les preguntes següents:
 
 - [ ] 1. Fes un zoom a una zona de sòl rústic on només hi hagi tanques de paret

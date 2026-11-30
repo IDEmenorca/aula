@@ -1,7 +1,7 @@
 # 3.2. Les eines del projecte IDE Menorca
 
-La majoria de les eines del projecte IDE Menorca són accessibles des del portal
-web del projecte (<https://ide.cime.es>).
+La majoria de les eines del projecte IDE Menorca són accessibles des del [portal
+web del projecte](https://ide.cime.es).
 
 Al portal hi trobareu enllaços a visualitzadors, serveis i altres recursos com
 notícies, curiositats i manuals de formació. També hi podreu trobar enllaços
@@ -39,7 +39,7 @@ i el de mapes d'usuari).
 
 ## Exercici: mapes d'usuari
 
-- [ ] 1. Obre el portal del projecte IDE Menorca (<https://ide.cime.es>).
+- [ ] 1. Obre el [portal del projecte IDE Menorca](https://ide.cime.es).
 - [ ] 2. Busca l'eina de Mapes d'usuari. Registra't si no estàs registrat i
   accedeix.
 - [ ] 3. Crea tres categories (botó verd d'etiquetes

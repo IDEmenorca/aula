@@ -74,8 +74,8 @@ Superior Geogràfic i obliga totes les administracions públiques espanyoles
 les seves dades sota aquests estàndards.
 
 ??? info "Vols saber-ne més: INSPIRE, guies tècniques i reglaments"
-    El portal oficial d'INSPIRE
-    (<https://knowledge-base.inspire.ec.europa.eu/index_en>) de la Comissió
+    El [portal oficial d'INSPIRE](https://knowledge-base.inspire.ec.europa.eu/index_en)
+    de la Comissió
     Europea (*INSPIRE Knowledge Base*) estructura tota la seva documentació
     tècnica i normativa en **dos grans nivells jeràrquics**: les **Regles
     d'Implementació (*Implementing Rules*, IR)** i les **Guies Tècniques
@@ -130,11 +130,11 @@ competències. A Menorca vam publicar el primer portal IDE l'any 2008.
 
 ## Exercici: descobrint les diferents IDE d'Espanya
 
-- [ ] 1. Obre la pàgina web de la IDEE (<https://www.idee.es/>) localitza el
+- [ ] 1. Obre la [pàgina web de la IDEE](https://www.idee.es/) localitza el
   visualitzador, accedeix i obre el cadastre.
-- [ ] 2. Obre la pàgina de l'IDEIB (<https://www.caib.es/sites/ideib/ca/inici/>)
+- [ ] 2. Obre la [pàgina de l'IDEIB](https://www.caib.es/sites/ideib/ca/inici/)
   i fes el mateix. Compara les imatges.
-- [ ] 3. Per últim obre la pàgina de IDE Menorca (<https://ide.cime.es>) i fes
+- [ ] 3. Per últim obre la [pàgina de IDE Menorca](https://ide.cime.es) i fes
   el mateix. Busca el cadastre i carrega'l.
 - [ ] 4. Escriu a la **plantilla d'exercicis** quines conclusions n'extreus
   d'aquest exercici.

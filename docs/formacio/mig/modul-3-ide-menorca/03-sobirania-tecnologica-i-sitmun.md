@@ -69,8 +69,8 @@ SITMUN té les següents característiques principals que el fan interessant:
 !!! info "Per saber-ne més"
     Per a saber més sobre SITMUN pots revisar aquestes adreces web.
 
-    1. Pàgina web general del projecte. <https://sitmun.cime.es>
-    2. Pàgina de documentació del projecte. <https://sitmun.github.io>
+    1. [Pàgina web general del projecte](https://sitmun.cime.es).
+    2. [Pàgina de documentació del projecte](https://sitmun.github.io).
 
 Aquest és l'aspecte que tindrà SITMUN 3. Te sona?
 

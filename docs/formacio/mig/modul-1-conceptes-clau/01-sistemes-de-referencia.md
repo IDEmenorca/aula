@@ -123,7 +123,7 @@ coordenades geogràfiques que pren el sistema GPS com a estàndard, i el
 
 ## Exercici: canvia el sistema de referència
 
-Obre el visor de l'IDE Menorca (<https://ide.cime.es/visor>) i segueix els passos i
+Obre el [visor de l'IDE Menorca](https://ide.cime.es/visor) i segueix els passos i
 contesta les preguntes següents:
 
 - [ ] 1. Passa el cursor per sobre l'àrea del mapa i fixa't en les coordenades i
