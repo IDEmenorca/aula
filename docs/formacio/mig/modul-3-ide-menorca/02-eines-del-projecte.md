@@ -12,15 +12,15 @@ directes a eines d'altres administracions.
 - [ ] 1. Obre el portal IDE Menorca.
 - [ ] 2. Obre el visor CNIG (vols històrics). Menú **Visualitzadors → IDEIB i
   altres → CNIG (vols històrics)**.
-- [ ] 3. Fes zoom fins a centrar menorca al mapa i descobreix si hi ha cap vol
-  en aquest visualitzdor que no tinguem com a capa de fons a IDE menorca.
+- [ ] 3. Fes zoom fins a centrar Menorca al mapa i descobreix si hi ha cap vol
+  en aquest visualitzador que no tinguem com a capa de fons a IDE Menorca.
   Apunta a la **plantilla de resultats** la resposta.
 - [ ] 4. Ara obre el visualitzador del MUIB (Menú **Visualitzadors → IDEIB i
   altres → MUIB**) i també fes zoom damunt Menorca.
 - [ ] 5. Navega pel mapa i fixa't quina informació hi ha. A una de les
   funcionalitats més interessants de què disposa el mapa s'hi accedeix amb
   aquest botó.
-- [ ] 6. Fes-l'ho servir per descobrir els plànols disponibles en un punt
+- [ ] 6. Fes-lo servir per descobrir els plànols disponibles en un punt
   determinat dels instruments de planejament.
 
 !!! note "Captura pendent"

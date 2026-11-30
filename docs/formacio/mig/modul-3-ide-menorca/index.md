@@ -1,4 +1,4 @@
-# Mòdul 3. Les eines del projecte IDE Menorca
+# Mòdul 3. La IDE Menorca
 
 ## Les tres seccions
 

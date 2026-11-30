@@ -15,7 +15,7 @@ visor restringit, al qual només hi accedeix el personal autoritzat.
 |---|---|---|
 | 1 | [Refrescant conceptes clau](modul-1-conceptes-clau/index.md) | 1 h |
 | 2 | [Les infraestructures de dades a fons](modul-2-ide-a-fons/index.md) | 1 h |
-| 3 | [Les eines del projecte IDE Menorca](modul-3-ide-menorca/index.md) | 1 h |
+| 3 | [La IDE Menorca](modul-3-ide-menorca/index.md) | 1 h |
 | 4 | [Visor genèric IDE Menorca](modul-4-visor-generic/index.md) | 4 h |
 | 5 | [Visor restringit IDE Menorca](modul-5-visor-restringit/index.md) | 2 h |
 | 6 | [Prova escrita d'avaluació](modul-6-avaluacio.md) | 1 h |

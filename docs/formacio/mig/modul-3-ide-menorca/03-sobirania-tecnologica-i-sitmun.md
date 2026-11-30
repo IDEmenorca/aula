@@ -1,11 +1,11 @@
 # 3.3. Sobirania tecnològica i el projecte SITMUN
 
-Tots els visualitzadors i eines del projecte IDE menorca son l'equivalment al
+Tots els visualitzadors i eines del projecte IDE Menorca són l'equivalent al
 producte local en alimentació. Els desenvolupa l'equip de SILME i es basen tots
-en software lliure. De fet, tota la base tecnològica de l'IDE Menorca es basa
-en software lliure des de la base de dades fins als visualitzadors.
+en programari lliure. De fet, tota la base tecnològica de l'IDE Menorca es basa
+en programari lliure des de la base de dades fins als visualitzadors.
 
-??? info "Vols saber-ne més: què és la soberania tecnològica?"
+??? info "Vols saber-ne més: què és la sobirania tecnològica?"
     La sobirania tecnològica és la capacitat d'una organització —o d'un país—
     de controlar, gestionar i decidir de manera autònoma sobre la seva
     infraestructura digital, el programari que utilitza i les dades que genera,
@@ -37,7 +37,7 @@ en software lliure des de la base de dades fins als visualitzadors.
 !!! info "Per què cal col·laborar"
     Crear i mantenir totes aquestes aplicacions i la tecnologia que necessiten
     (servidors de mapes, processos de manteniment de dades, etc...) és molt
-    costós. Per aquest motiu hem atès al que la llei ens demana i hem cercat
+    costós. Per aquest motiu hem atès el que la llei ens demana i hem cercat
     aliances fora de Menorca en altres administracions locals que també estan
     desenvolupant solucions geogràfiques.
 
@@ -53,16 +53,16 @@ dades geogràfiques en el marc de l'administració pública local.
 </figure>
 
 En el marc d'aquesta xarxa de col·laboració s'ha desenvolupat la plataforma
-SITMUN. Que ara mateix es la base dels visualitzadors temàtics i restringits
-del projecte IDE menorca
+SITMUN, que ara mateix és la base dels visualitzadors temàtics i restringits
+del projecte IDE Menorca
 ([mòdul 5](../modul-5-visor-restringit/index.md)). **L'objectiu és aconseguir
-que tots els visualitzadors i totes les eines les poguem gestionar a través
+que tots els visualitzadors i totes les eines les puguem gestionar a través
 d'aquesta plataforma.**
 
-SITMUN té les seguents característiques principals que el fan interessant:
+SITMUN té les següents característiques principals que el fan interessant:
 
 - És un projecte d'innovació amb molts anys de recorregut.
-- És una plataforma oberta de software lliure.
+- És una plataforma oberta de programari lliure.
 - Reutilitza solucions que fan altres entitats.
 - Té un model de governança estructurat, clar i transparent.
 

@@ -121,7 +121,7 @@ Com a resultat del desenvolupament d'aquesta normativa durant els darrers quasi
 20 anys, a Espanya, cada administració ha desenvolupat la seva pròpia IDE de
 manera que sigui capaç d'interoperar amb les altres, i així a cada nivell, cada
 administració aporta la informació que es deriva de l'exercici de les seves
-competències. A Menorca vam publicar el primer portal de cartografia l'any 2008.
+competències. A Menorca vam publicar el primer portal IDE l'any 2008.
 
 !!! info "Per què és una bona idea"
     La idea és bona perquè permet evitar repetir treballs que ja han fet altres,
