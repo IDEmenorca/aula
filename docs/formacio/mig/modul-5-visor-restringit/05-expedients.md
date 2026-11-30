@@ -1,4 +1,4 @@
-# 5.4. Accés als expedients des del visor restringit
+# 5.5. Accés als expedients des del visor restringit
 
 ## Objectiu
 
@@ -11,7 +11,7 @@ En acabar aquesta secció sabràs obrir un expedient des del visor restringit.
     2. ...
     3. ...
 
-!!! note "Captura pendent — `img/04-expedients.png`"
+!!! note "Captura pendent — `img/05-expedients.png`"
     Pendent de decidir què ha de mostrar. No pot ensenyar dades que no
     siguin públiques.
 

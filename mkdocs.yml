@@ -223,7 +223,8 @@ nav:
               - "5.1. Introducció als visualitzadors restringits": formacio/mig/modul-5-visor-restringit/01-introduccio.md
               - "5.2. Control de capes i mapes de fons": formacio/mig/modul-5-visor-restringit/02-capes-i-mapes-de-fons.md
               - "5.3. Eines bàsiques": formacio/mig/modul-5-visor-restringit/03-eines-basiques.md
-              - "5.4. Accés als expedients des del visor restringit": formacio/mig/modul-5-visor-restringit/04-expedients.md
+              - "5.4. Edició de capes al visor restringit": formacio/mig/modul-5-visor-restringit/04-edicio-de-capes.md
+              - "5.5. Accés als expedients des del visor restringit": formacio/mig/modul-5-visor-restringit/05-expedients.md
           - "Mòdul 6. Prova escrita d'avaluació": formacio/mig/modul-6-avaluacio.md
   - Manuals d'usuari:
       - Presentació dels manuals: manuals/index.md
