@@ -200,7 +200,10 @@ nav:
               - Presentació del mòdul 1: formacio/mig/modul-1-conceptes-clau/index.md
               - "1.1. Sistemes de referència: què passa quan tocam l'EPSG del visor?": formacio/mig/modul-1-conceptes-clau/01-sistemes-de-referencia.md
               - "1.2. Els elements d'un mapa: l'escala de representació": formacio/mig/modul-1-conceptes-clau/02-escala.md
-          - "Mòdul 2. Les IDE a fons": formacio/mig/modul-2-ide-a-fons.md
+          - "Mòdul 2. Les IDE a fons":
+              - Presentació del mòdul 2: formacio/mig/modul-2-ide-a-fons/index.md
+              - "2.1. Estructura, origen i motiu de les IDE": formacio/mig/modul-2-ide-a-fons/01-estructura-origen-i-motiu.md
+              - "2.2. Com xerren les IDE entre elles": formacio/mig/modul-2-ide-a-fons/02-com-xerren-les-ide.md
           - "Mòdul 3. Les eines del projecte IDE Menorca": formacio/mig/modul-3-eines-projecte.md
           - "Mòdul 4. Visor genèric IDE Menorca":
               - Presentació del mòdul 4: formacio/mig/modul-4-visor-generic/index.md

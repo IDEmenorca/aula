@@ -18,6 +18,11 @@ el **+** i marca la casella de la capa per encendre-la.
 1. **Capes d'accés restringit:** les que s'han configurat per al teu usuari.
 2. **La resta de grups:** capes d'accés públic, com les del visor genèric ([4.5 del curs bàsic](../../basic/modul-4-visor/05-capes-tematiques.md)).
 
+!!! info "La i de cada capa"
+    La **i** del costat de cada capa activa la informació. Si està marcada, en
+    fer clic damunt un element del mapa surt una finestra amb les seves dades.
+    Si no, la finestra surt buida.
+
 ## Mapes de fons
 
 Són al menú **Capes de Fons**, a dalt a la dreta. Tria'n un a la llista: **Mapa**,

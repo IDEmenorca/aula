@@ -14,7 +14,7 @@ visor restringit, al qual només hi accedeix el personal autoritzat.
 | Mòdul | Títol | Durada |
 |---|---|---|
 | 1 | [Refrescant conceptes clau](modul-1-conceptes-clau/index.md) | 1 h |
-| 2 | [Les IDE a fons](modul-2-ide-a-fons.md) | 1 h |
+| 2 | [Les IDE a fons](modul-2-ide-a-fons/index.md) | 1 h |
 | 3 | [Les eines del projecte IDE Menorca](modul-3-eines-projecte.md) | 1 h |
 | 4 | [Visor genèric IDE Menorca](modul-4-visor-generic/index.md) | 4 h |
 | 5 | [Visor restringit IDE Menorca](modul-5-visor-restringit/index.md) | 2 h |
@@ -29,6 +29,8 @@ visor restringit, al qual només hi accedeix el personal autoritzat.
     hi serà.
 
     <button type="button" class="md-button" data-progres-reinicia="mig">Reinicia el progrés</button>
+
+[Plantilla per als exercicis dels mòduls 1, 2, 3 i 4](https://drive.google.com/file/d/1FK5C2gG8MxZCzVYtxV9jcoM3VF2uKfbn/view?usp=sharing)
 
 ## Requisits
 
