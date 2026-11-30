@@ -19,8 +19,7 @@ directes a eines d'altres administracions.
   altres → MUIB**) i també fes zoom damunt Menorca.
 - [ ] 5. Navega pel mapa i fixa't quina informació hi ha. A una de les
   funcionalitats més interessants de què disposa el mapa s'hi accedeix amb
-  aquest botó ![Botó Buffer del MUIB](img/02-boto-buffer.png){ .icona }
-  (**Buffer**).
+  aquest botó ![Botó Buffer del MUIB](img/02-boto-buffer.png){ .icona }.
 - [ ] 6. Fes-lo servir per descobrir els plànols disponibles en un punt
   determinat dels instruments de planejament.
 
