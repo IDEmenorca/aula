@@ -1,0 +1,558 @@
+<!doctype html><html lang="ca"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Test Curs Bàsic IDE Menorca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+  /* Layout: una columna estreta, una pregunta per pantalla, com un full d'examen amb marge de plànol. */
+  :root {
+    --bg: #eef3f5;
+    --surface: #ffffff;
+    --ink: #12303b;
+    --muted: #546f7a;
+    --line: #c9d9df;
+    --accent: #0b6e8a;
+    --accent-ink: #ffffff;
+    --accent-soft: #dcedf2;
+    --good: #1c7a4b;
+    --good-soft: #e0f1e8;
+    --bad: #b03a2a;
+    --bad-soft: #f8e5e1;
+    --face: #f7c948;
+    --face-line: #3b2a10;
+    --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1a20;
+      --surface: #14262e;
+      --ink: #e3eef2;
+      --muted: #8da6b0;
+      --line: #28414b;
+      --accent: #4cc0dd;
+      --accent-ink: #052029;
+      --accent-soft: #17343f;
+      --good: #5fcb94;
+      --good-soft: #163527;
+      --bad: #f2917f;
+      --bad-soft: #3b1f1a;
+      --face: #f2c444;
+      --face-line: #2a1d08;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0d1a20;
+    --surface: #14262e;
+    --ink: #e3eef2;
+    --muted: #8da6b0;
+    --line: #28414b;
+    --accent: #4cc0dd;
+    --accent-ink: #052029;
+    --accent-soft: #17343f;
+    --good: #5fcb94;
+    --good-soft: #163527;
+    --bad: #f2917f;
+    --bad-soft: #3b1f1a;
+    --face: #f2c444;
+    --face-line: #2a1d08;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.55;
+    padding-block: 28px 56px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .wrap { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+  .head { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+  .plate { background: #ffffff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 18px; max-width: 100%; }
+  /* Provisional: el logotip de l'original anava incrustat al fitxer; mentrestant, el de l'Aula. */
+  .logo { display: block; width: 72px; height: auto; }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0;
+  }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.2; }
+  h1 { font-size: clamp(1.7rem, 5vw, 2.3rem); font-weight: 700; }
+  h2 { font-size: clamp(1.2rem, 3.6vw, 1.45rem); font-weight: 500; }
+  p { margin: 0; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .lead { color: var(--muted); max-width: 60ch; }
+
+  label.field { display: flex; flex-direction: column; gap: 6px; font-weight: 500; }
+  input[type="text"] {
+    font: inherit;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 11px 12px;
+    width: 100%;
+  }
+  button {
+    font: inherit;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 11px 18px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+    cursor: pointer;
+  }
+  button.ghost { background: transparent; color: var(--accent); }
+  button:disabled { opacity: 0.4; cursor: not-allowed; }
+  button:focus-visible, input:focus-visible, .opt:has(input:focus-visible), summary:focus-visible, textarea:focus-visible, h2:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  h2:focus { outline: none; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .row.end { justify-content: space-between; }
+
+  .progress { display: flex; flex-direction: column; gap: 8px; }
+  .progress-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+  .bar > span { display: block; height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+  legend { padding: 0; margin-bottom: 14px; }
+  .opt {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 12px;
+    align-items: start;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg);
+    cursor: pointer;
+    min-width: 0;
+  }
+  .opt:hover { border-color: var(--accent); }
+  .opt input { position: absolute; opacity: 0; pointer-events: none; }
+  .opt .mark {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    background: var(--surface);
+  }
+  .opt .txt { overflow-wrap: anywhere; padding-top: 2px; }
+  .opt:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+  .opt:has(input:checked) .mark { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+  .result { align-items: flex-start; }
+  .score-row { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+  .face { width: 120px; height: 120px; flex: none; }
+  .face.happy { animation: hop 0.9s ease-in-out 3; transform-origin: 50% 90%; }
+  @keyframes hop { 0%, 100% { transform: translateY(0) rotate(0); } 30% { transform: translateY(-14px) rotate(-5deg); } 60% { transform: translateY(0) rotate(4deg); } }
+  @media (prefers-reduced-motion: reduce) { .face.happy { animation: none; } .bar > span { transition: none; } }
+  .pct { font-family: var(--font-display); font-size: clamp(2.8rem, 12vw, 4.2rem); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .pct.ok { color: var(--good); }
+  .pct.ko { color: var(--bad); }
+  .count { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  textarea {
+    width: 100%;
+    font: 13px/1.5 var(--font-mono);
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px;
+    resize: none;
+  }
+  .status { min-height: 1.4em; color: var(--good); font-weight: 500; }
+
+  details { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+  summary { cursor: pointer; padding: 12px 16px; font-weight: 600; }
+  .review { display: flex; flex-direction: column; gap: 0; padding: 0 16px 8px; }
+  .rev-item { padding: 14px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .rev-item p { overflow-wrap: anywhere; }
+  .tag { font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+  .tag.ok { color: var(--good); }
+  .tag.ko { color: var(--bad); }
+  .ans-ok { background: var(--good-soft); border-radius: 6px; padding: 6px 10px; }
+  .ans-ko { background: var(--bad-soft); border-radius: 6px; padding: 6px 10px; }
+  .small { font-size: 14px; color: var(--muted); }
+</style>
+
+<main class="wrap" id="app" aria-live="polite"></main>
+
+<script>
+(function () {
+  var LOGO = "../../assets/logo.png";
+  var MODULS = [
+    "Mòdul 1 · Sistemes de referència espacial",
+    "Mòdul 2 · Mapes i cartografia",
+    "Mòdul 3 · Infraestructures de dades espacials",
+    "Mòdul 4 · Referència cadastral i cadastre"
+  ];
+
+  // m: índex del mòdul, o: opcions, c: índex de l'opció correcta dins "o"
+  var Q = [
+    { m: 0, q: "Quina d’aquestes afirmacions és correcta?", c: 1, o: [
+      "Els sistemes de coordenades projectats i els sistemes de coordenades geogràfiques són dues maneres de referir-se al mateix.",
+      "En un sistema de coordenades projectat, com ara l’EPSG:25831, les coordenades són metres des d’un punt de referència.",
+      "Un sistema de coordenades geogràfiques, que dona les coordenades en graus, no té sentit perquè la Terra és plana."
+    ]},
+    { m: 0, q: "Els sistemes de coordenades es poden identificar de manera inequívoca amb un codi EPSG, i els que trobem al visualitzador de la IDE Menorca són…", c: 0, o: [
+      "EPSG:25831, EPSG:4326 i EPSG:3857. El primer és un sistema projectat oficial; el segon, un sistema de coordenades geogràfiques estàndard mundial (GPS), i el darrer, un sistema estàndard de facto desenvolupat per Google.",
+      "Només hi trobem un sol sistema de coordenades, i el visualitzador s’encarrega de reprojectar el que faci falta perquè tot coincideixi.",
+      "EPSG? Però què dius? Això no vol dir res."
+    ]},
+    { m: 0, q: "La latitud és…", c: 0, o: [
+      "L’angle, mesurat en graus, que indica la posició d’un punt al nord o al sud de l’equador. Va de 0°, a l’equador, fins a 90°, als pols.",
+      "La mesura de l’altitud sobre el nivell del mar a Cadis.",
+      "Un bar de Maó que és al moll de Llevant, número 40."
+    ]},
+    { m: 1, q: "La precisió de la cartografia ve determinada per…", c: 2, o: [
+      "El gruix de la punta del llapis del cartògraf. Si fa servir un llapis sense esmolar, només pot fer mapes a escala petita.",
+      "La quantitat d’augments que tingui la lupa que empra l’editor de la cartografia per corregir els errors abans d’imprimir-la.",
+      "L’escala de treball en què s’ha elaborat una determinada cartografia, i es calcula considerant que el límit de percepció humana és de 0,2 mm. Així, per exemple, un mapa a escala 1:5.000 té una precisió d’1 metre, i un a escala 1:25.000, de 5 metres."
+    ]},
+    { m: 2, q: "Quin és l’objectiu principal d’una infraestructura de dades espacials (IDE)?", c: 2, o: [
+      "Poder fer cursos molt guais on aprenc moltíssimes coses interessants.",
+      "Les IDE no tenen cap objectiu; tot depèn de l’ús que se’n faci.",
+      "Compartir informació geogràfica entre administracions."
+    ]},
+    { m: 0, q: "Què és un datum?", c: 1, o: [
+      "El punt fonamental d’un sistema de coordenades.",
+      "Un model que defineix l’el·lipsoide de referència i la seva posició relativa respecte de la Terra.",
+      "El nom que rep el conjunt d’instruments per prendre mesures cartogràfiques i que conté, com a mínim, un astrolabi, un sextant, una brúixola i una carta de navegació."
+    ]},
+    { m: 1, q: "Què passa quan una escala té un denominador petit, com ara 1:1.000?", c: 2, o: [
+      "Que és una escala més petita que 1:5.000, perquè 1.000 és més petit que 5.000 i jo soc un tros d’ase.",
+      "Que és una escala petita i els edificis, com a màxim, surten representats com a puntets, si és que arriben a representar-se.",
+      "Que és una escala gran i els objectes geogràfics es mostren amb molt de detall."
+    ]},
+    { m: 1, q: "Fer molt de zoom a una capa augmenta la precisió original de les dades?", c: 2, o: [
+      "No ho sé, no he estat gaire atent/a durant el curs.",
+      "Sí, i tant!",
+      "No, només augmenta la mida de la representació."
+    ]},
+    { m: 2, q: "Quina llei estatal transposa la directiva INSPIRE a Espanya?", c: 0, o: [
+      "La LISIGE (Llei 14/2010).",
+      "La Constitució.",
+      "La Llei 39/2015."
+    ]},
+    { m: 2, q: "Què són les metadades?", c: 0, o: [
+      "Són com les fitxes que descriuen una dada geogràfica.",
+      "Informació sobre els punts finals de les curses de muntanya.",
+      "Són una altra manera de referir-se a les dades geogràfiques."
+    ]},
+    { m: 2, q: "Per a què serveix un servei WMS?", c: 1, o: [
+      "És el World Map Survey, el servei internacional de cartografia.",
+      "És un servei web pensat per compartir mapes per internet de manera estàndard.",
+      "És un sistema de referència cartogràfic."
+    ]},
+    { m: 2, q: "I un servei WFS, per a què serveix principalment?", c: 0, o: [
+      "És un servei web que serveix per demanar objectes vectorials i permet, per exemple, fer una selecció espacial.",
+      "Per preparar torrades geogràfiques.",
+      "Mira, com ja he dit abans, no m’ha interessat gaire el curs. Me l’he passat fent càlculs i he descobert que queden 204 dies per a Sant Joan."
+    ]},
+    { m: 2, q: "Al visualitzador de la IDE Menorca…", c: 1, o: [
+      "M’ho passo molt bé perquè puc veure piscines molt divertides.",
+      "Es pot treballar amb moltes dades geogràfiques de diferents fonts, cadascuna consultada en temps real des del servidor de l’organisme que s’encarrega de generar-la i publicar-la.",
+      "Només es poden veure capes del Consell Insular."
+    ]},
+    { m: 2, q: "La sobirania tecnològica és un concepte que descriu…", c: 0, o: [
+      "La idea que una administració pública ha de procurar minimitzar les dependències de tercers pel que fa a la tecnologia que empra per oferir un servei públic.",
+      "Un Borbó amb un mòbil de darrera generació.",
+      "El principi de jerarquia digital que determina el protocol de serveis web integrats."
+    ]},
+    { m: 3, q: "D’on surten els expedients que apareixen al visualitzador restringit?", c: 1, o: [
+      "El president del Consell Insular s’encarrega de pintar-los al mapa i, si no, el conseller o la consellera de la matèria en qüestió.",
+      "Es vinculen de manera automàtica si s’ha assignat una referència cadastral (o més d’una) a l’expedient.",
+      "Les persones responsables de cada tipus d’expedient s’encarreguen de posar-los al mapa de la IDE."
+    ]},
+    { m: 2, q: "La selecció espacial és…", c: 0, o: [
+      "Una funcionalitat associada a cadascuna de les capes del visualitzador de la IDE Menorca que permet obtenir llistats d’elements geogràfics segons la localització o altres atributs.",
+      "Un equip de futbol intergalàctic.",
+      "Un atribut d’un servei web que permet descobrir quines capes hi ha en un punt concret del mapa."
+    ]},
+    { m: 2, q: "Els visualitzadors restringits…", c: 2, o: [
+      "Permeten consultar el mapa del tresor d’en Barba-rossa.",
+      "Són eines que només es poden fer servir una miqueta, perquè tenen restringit l’horari d’ús.",
+      "Donen accés a informació que, pel motiu que sigui, el seu propietari ha decidit que no pot ser pública i a la qual només han de tenir accés uns perfils molt concrets de treballadors públics."
+    ]},
+    { m: 2, q: "Al visualitzador genèric de la IDE Menorca…", c: 2, o: [
+      "Es poden descarregar totes les capes.",
+      "No es pot descarregar cap capa.",
+      "Només es poden descarregar les capes que tinguin configurades als seus serveis web les característiques necessàries per fer-ho."
+    ]},
+    { m: 1, q: "D’acord amb les DOT, l’escala de referència del PTI és…", c: 1, o: [
+      "Depèn del zoom que s’hagi fet al visualitzador i no serà mai igual, perquè depèn de la mida del píxel.",
+      "1:25.000.",
+      "1:5.000."
+    ]},
+    { m: 2, q: "Un grup de capes és…", c: 1, o: [
+      "El conjunt de mapes de fons del visualitzador.",
+      "Un conjunt de capes agrupades en una unitat que es poden visualitzar de forma conjunta al visualitzador.",
+      "Un conjunt musical, com una tuna, on tots els músics van vestits d’aquella manera estrafolària."
+    ]}
+  ];
+
+  var TOTAL = Q.length;
+  var PASS_ABOVE = 50; // s'ha de superar el 50 %
+  var app = document.getElementById("app");
+  var state = null;
+  var savedName = "";
+
+  function shuffle(a) {
+    var r = a.slice();
+    for (var i = r.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = r[i]; r[i] = r[j]; r[j] = t;
+    }
+    return r;
+  }
+
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        if (k === "class") n.className = attrs[k];
+        else if (k === "text") n.textContent = attrs[k];
+        else if (k.slice(0, 2) === "on") n.addEventListener(k.slice(2), attrs[k]);
+        else n.setAttribute(k, attrs[k]);
+      });
+    }
+    (kids || []).forEach(function (c) {
+      if (c == null) return;
+      n.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
+    });
+    return n;
+  }
+
+  function clear() { while (app.firstChild) app.removeChild(app.firstChild); }
+
+  function header() {
+    return el("header", { class: "head" }, [
+      el("div", { class: "plate" }, [
+        el("img", { class: "logo", src: LOGO, alt: "IDE Menorca. Infraestructura de dades espacials", width: "114", height: "111" })
+      ]),
+      el("p", { class: "eyebrow", text: "ETRS89 · UTM 31N · EPSG:25831" }),
+      el("h1", { text: "Test del curs bàsic IDE Menorca" })
+    ]);
+  }
+
+  function renderStart() {
+    clear();
+    var input = el("input", { type: "text", id: "nom", autocomplete: "name", maxlength: "80", placeholder: "Nom i cognoms", value: savedName });
+    var btn = el("button", { type: "button", text: "Comença el test" });
+    function sync() { btn.disabled = input.value.trim().length < 2; }
+    input.addEventListener("input", sync);
+    input.addEventListener("keydown", function (e) { if (e.key === "Enter" && !btn.disabled) go(); });
+    function go() {
+      savedName = input.value.trim();
+      state = {
+        name: savedName,
+        i: 0,
+        order: Q.map(function (q) { return shuffle(q.o.map(function (_, k) { return k; })); }),
+        ans: Q.map(function () { return null; })
+      };
+      renderQuestion(true);
+    }
+    btn.addEventListener("click", go);
+    sync();
+    app.appendChild(header());
+    app.appendChild(el("section", { class: "card" }, [
+      el("p", { class: "lead", text: TOTAL + " preguntes de resposta única sobre els quatre mòduls del curs. Pots anar enrere i canviar una resposta abans de finalitzar. En acabar veuràs el percentatge d'encerts i podràs copiar el resultat per enviar-lo al tutor." }),
+      el("label", { class: "field", for: "nom" }, ["El teu nom", input]),
+      el("div", { class: "row" }, [btn])
+    ]));
+  }
+
+  function renderQuestion(focusHeading) {
+    clear();
+    var i = state.i, q = Q[i], order = state.order[i];
+    var pct = Math.round((i / TOTAL) * 100);
+
+    var legend = el("h2", { tabindex: "-1", id: "enunciat", text: (i + 1) + ". " + q.q });
+    var group = el("fieldset", { "aria-labelledby": "enunciat" });
+    var next;
+
+    order.forEach(function (orig, pos) {
+      var id = "q" + i + "o" + orig;
+      var input = el("input", { type: "radio", name: "q" + i, id: id, value: String(orig) });
+      if (state.ans[i] === orig) input.checked = true;
+      input.addEventListener("change", function () {
+        state.ans[i] = orig;
+        next.disabled = false;
+      });
+      group.appendChild(el("label", { class: "opt", for: id }, [
+        input,
+        el("span", { class: "mark", "aria-hidden": "true", text: String.fromCharCode(65 + pos) }),
+        el("span", { class: "txt", text: q.o[orig] })
+      ]));
+    });
+
+    var prev = el("button", { type: "button", class: "ghost", text: "Anterior", onclick: function () { state.i--; renderQuestion(true); } });
+    prev.disabled = i === 0;
+    var last = i === TOTAL - 1;
+    next = el("button", { type: "button", text: last ? "Finalitza" : "Següent", onclick: function () { if (last) renderResult(); else { state.i++; renderQuestion(true); } } });
+    next.disabled = state.ans[i] === null;
+
+    app.appendChild(header());
+    app.appendChild(el("section", { class: "progress", "aria-label": "Progrés" }, [
+      el("div", { class: "progress-top" }, [
+        el("span", { class: "small", text: "Pregunta " + (i + 1) + " de " + TOTAL }),
+        el("span", { class: "small", text: MODULS[q.m] })
+      ]),
+      el("div", { class: "bar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(pct) }, [
+        el("span", { style: "width:" + pct + "%" })
+      ])
+    ]));
+    app.appendChild(el("section", { class: "card" }, [
+      legend,
+      group,
+      el("div", { class: "row end" }, [prev, next])
+    ]));
+    window.scrollTo(0, 0);
+    if (focusHeading) legend.focus({ preventScroll: true });
+  }
+
+  function faceSvg(happy) {
+    var ns = "http://www.w3.org/2000/svg";
+    var s = document.createElementNS(ns, "svg");
+    s.setAttribute("viewBox", "0 0 120 120");
+    s.setAttribute("class", "face" + (happy ? " happy" : ""));
+    s.setAttribute("role", "img");
+    s.setAttribute("aria-label", happy ? "Careta rient" : "Careta trista");
+    var body = happy
+      ? '<circle cx="60" cy="60" r="54" fill="var(--face)" stroke="var(--face-line)" stroke-width="4"/>' +
+        '<path d="M31 52 Q42 36 53 52" fill="none" stroke="var(--face-line)" stroke-width="5" stroke-linecap="round"/>' +
+        '<path d="M67 52 Q78 36 89 52" fill="none" stroke="var(--face-line)" stroke-width="5" stroke-linecap="round"/>' +
+        '<path d="M28 66 Q60 70 92 66 Q90 102 60 102 Q30 102 28 66 Z" fill="var(--face-line)"/>' +
+        '<path d="M43 94 Q60 80 77 94 Q70 101 60 101 Q50 101 43 94 Z" fill="#e8667a"/>' +
+        '<path d="M22 58 Q17 68 22 72 Q27 68 22 58 Z" fill="#5bb8e8"/>' +
+        '<path d="M98 58 Q93 68 98 72 Q103 68 98 58 Z" fill="#5bb8e8"/>'
+      : '<circle cx="60" cy="60" r="54" fill="var(--face)" stroke="var(--face-line)" stroke-width="4"/>' +
+        '<circle cx="42" cy="50" r="6" fill="var(--face-line)"/>' +
+        '<circle cx="78" cy="50" r="6" fill="var(--face-line)"/>' +
+        '<path d="M38 92 Q60 70 82 92" fill="none" stroke="var(--face-line)" stroke-width="5" stroke-linecap="round"/>' +
+        '<path d="M80 60 Q76 68 80 72 Q85 68 80 60 Z" fill="#5bb8e8"/>';
+    s.innerHTML = body;
+    return s;
+  }
+
+  function renderResult() {
+    clear();
+    var correct = 0;
+    Q.forEach(function (q, i) { if (state.ans[i] === q.c) correct++; });
+    var pct = Math.round((correct / TOTAL) * 100);
+    var pass = pct > PASS_ABOVE;
+
+    var when;
+    try { when = new Date().toLocaleString("ca-ES", { dateStyle: "short", timeStyle: "short" }); }
+    catch (e) { when = new Date().toISOString().slice(0, 16).replace("T", " "); }
+    var summary = [
+      "Test del curs bàsic IDE Menorca",
+      "Alumne: " + state.name,
+      "Encerts: " + correct + " de " + TOTAL,
+      "Percentatge: " + pct + " %",
+      "Data: " + when
+    ].join("\n");
+
+    var ta = el("textarea", { id: "resum", readonly: "readonly", rows: "5", "aria-label": "Resultat per enviar" });
+    ta.value = summary;
+    var status = el("p", { class: "status", role: "status" });
+    var copyBtn = el("button", { type: "button", text: "Copia el resultat", onclick: function () {
+      function fallback() {
+        ta.focus(); ta.select();
+        status.textContent = "Selecciona el text i copia'l manualment.";
+      }
+      try {
+        navigator.clipboard.writeText(summary).then(function () {
+          status.textContent = "Resultat copiat. Ara enganxa'l al missatge per al tutor.";
+        }, fallback);
+      } catch (e) { fallback(); }
+    }});
+    var again = el("button", { type: "button", class: "ghost", text: "Repeteix el test", onclick: function () { renderStart(); window.scrollTo(0, 0); } });
+
+    var review = el("div", { class: "review" });
+    Q.forEach(function (q, i) {
+      var ok = state.ans[i] === q.c;
+      var item = el("div", { class: "rev-item" }, [
+        el("span", { class: "tag " + (ok ? "ok" : "ko"), text: (ok ? "Correcta" : "Errònia") + " · pregunta " + (i + 1) }),
+        el("p", { text: q.q }),
+        el("p", { class: ok ? "ans-ok" : "ans-ko", text: "La teva resposta: " + q.o[state.ans[i]] })
+      ]);
+      if (!ok) item.appendChild(el("p", { class: "ans-ok", text: "Resposta correcta: " + q.o[q.c] }));
+      review.appendChild(item);
+    });
+
+    app.appendChild(header());
+    app.appendChild(el("section", { class: "card result" }, [
+      el("div", { class: "score-row" }, [
+        faceSvg(pass),
+        el("div", null, [
+          el("div", { class: "pct " + (pass ? "ok" : "ko"), text: pct + " %" }),
+          el("p", { class: "count", text: correct + " encerts de " + TOTAL })
+        ])
+      ]),
+      el("h2", { tabindex: "-1", id: "titol-resultat", text: pass ? "Molt bé, has superat el test!" : "Encara no arribes al 50 %. Repassa els mòduls i torna-ho a provar." }),
+      el("p", { class: "lead", text: "Envia aquest resultat al tutor del curs:" }),
+      ta,
+      el("div", { class: "row" }, [copyBtn, again]),
+      status
+    ]));
+    app.appendChild(el("details", null, [
+      el("summary", { text: "Revisa les respostes" }),
+      review
+    ]));
+    window.scrollTo(0, 0);
+    document.getElementById("titol-resultat").focus({ preventScroll: true });
+  }
+
+  renderStart();
+})();
+</script>
+
+<script>
+/* Aula IDE Menorca: quan el test va dins la pàgina del mòdul 5 (en un iframe),
+   avisa la pàgina de l'alçada que necessita, perquè no surti cap barra de
+   desplaçament, i li demana que pugi fins a dalt del test quan es canvia de
+   pregunta. Ho rep docs/javascripts/test-avaluacio.js. Si el test s'obre sol,
+   aquest bloc no fa res. */
+(function () {
+  if (window.parent === window) return;
+  function envia(m) {
+    m.font = "aula-test";
+    try { window.parent.postMessage(m, window.location.origin); } catch (e) { /* res */ }
+  }
+  function alcada() { envia({ alcada: Math.ceil(document.body.getBoundingClientRect().height) }); }
+  if ("ResizeObserver" in window) new ResizeObserver(alcada).observe(document.body);
+  window.addEventListener("load", alcada);
+  alcada();
+  window.scrollTo = function () { envia({ amunt: true }); };
+})();
+</script>
+
+</body></html>
