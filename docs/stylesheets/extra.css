@@ -279,6 +279,61 @@
   color: var(--md-default-fg-color);
 }
 
+/* -------------------------------------------------------------------------
+   QUADRES DE NIVELL DE «COM FUNCIONA LA FORMACIÓ»
+
+   El mateix aspecte que l'enllaç al portal web de la portada
+   (.enllac-destacat): vora fina del negre del tema aclarit, cantonades poc
+   arrodonides i el fons del lloc, perquè segueixi bé en mode fosc.
+   El text a l'esquerra i el botó cap a la presentació del curs a la dreta.
+   En pantalles estretes el botó baixa a sota del text.
+   ------------------------------------------------------------------------- */
+.md-typeset .nivell-curs {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1rem 0;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 0.2rem;
+  background-color: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset .nivell-curs__text {
+  flex: 1;
+}
+
+.md-typeset .nivell-curs__text h3 {
+  margin-top: 0;
+}
+
+.md-typeset .nivell-curs__text p:last-child {
+  margin-bottom: 0;
+}
+
+.md-typeset .nivell-curs__accio {
+  flex-shrink: 0;
+}
+
+/* El botó és un .enllac-destacat, el mateix de la portada, però sense
+   logotip: el farciment esquerre s'iguala amb el dret. */
+.md-typeset .nivell-curs__accio p,
+.md-typeset .nivell-curs__accio .enllac-destacat {
+  margin: 0;
+}
+
+.md-typeset .nivell-curs__accio .enllac-destacat {
+  padding-left: 0.9rem;
+}
+
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .nivell-curs {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
 /* ---------------------------------------------------------------------------
    Cartells «info»
 
