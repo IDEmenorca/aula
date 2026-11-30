@@ -358,7 +358,7 @@
         el("img", { class: "logo", src: LOGO, alt: "IDE Menorca. Infraestructura de dades espacials", width: "114", height: "111" })
       ]),
       el("p", { class: "eyebrow", text: "ETRS89 · UTM 31N · EPSG:25831" }),
-      el("h1", { text: "Test del curs bàsic IDE Menorca" })
+      el("h1", { text: "Test del curs mitjà IDE Menorca" })
     ]);
   }
 
@@ -473,7 +473,7 @@
     try { when = new Date().toLocaleString("ca-ES", { dateStyle: "short", timeStyle: "short" }); }
     catch (e) { when = new Date().toISOString().slice(0, 16).replace("T", " "); }
     var summary = [
-      "Test del curs bàsic IDE Menorca",
+      "Test del curs mitjà IDE Menorca",
       "Alumne: " + state.name,
       "Encerts: " + correct + " de " + TOTAL,
       "Percentatge: " + pct + " %",
