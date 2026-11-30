@@ -7,7 +7,9 @@ parts i trobar un lloc amb les eines del menú **Localitzar**.
 
 ## Entrar al visor
 
-1. **Obre la pàgina d'entrada:** <https://ide.cime.es/sitmun/inicio.jsp>.
+1. **Obre la [pàgina d'entrada](https://ide.cime.es/sitmun/inicio.jsp).**
+   També hi pots arribar des del portal o des del visor genèric, com
+   s'explica a la [secció 5.1 del curs](01-introduccio.md#com-shi-arriba).
 
 2. **Escriu l'usuari i la contrasenya** a **Accés Privat** i prem **Entrar**.
 
