@@ -204,7 +204,11 @@ nav:
               - Presentació del mòdul 2: formacio/mig/modul-2-ide-a-fons/index.md
               - "2.1. Estructura, origen i motiu de les IDE": formacio/mig/modul-2-ide-a-fons/01-estructura-origen-i-motiu.md
               - "2.2. Com xerren les IDE entre elles": formacio/mig/modul-2-ide-a-fons/02-com-xerren-les-ide.md
-          - "Mòdul 3. Les eines del projecte IDE Menorca": formacio/mig/modul-3-eines-projecte.md
+          - "Mòdul 3. Les eines del projecte IDE Menorca":
+              - Presentació del mòdul 3: formacio/mig/modul-3-ide-menorca/index.md
+              - "3.1. Com ens organitzem": formacio/mig/modul-3-ide-menorca/01-com-ens-organitzem.md
+              - "3.2. Les eines del projecte IDE Menorca": formacio/mig/modul-3-ide-menorca/02-eines-del-projecte.md
+              - "3.3. Sobirania tecnològica i el projecte SITMUN": formacio/mig/modul-3-ide-menorca/03-sobirania-tecnologica-i-sitmun.md
           - "Mòdul 4. Visor genèric IDE Menorca":
               - Presentació del mòdul 4: formacio/mig/modul-4-visor-generic/index.md
               - "4.1. Revisió dels continguts i capes disponibles": formacio/mig/modul-4-visor-generic/01-continguts-i-capes.md
