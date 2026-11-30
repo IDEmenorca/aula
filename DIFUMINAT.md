@@ -21,7 +21,7 @@ Copia-la a `_origen/captures-sense-difuminar/`.
 |---|---|---|
 | `docs/formacio/mig/modul-5-visor-restringit/img/05-expedients-mapa.png` | Els punts i els números dels expedients del mapa | Fusió amb una captura neta de la mateixa vista (`05-expedients-mapa-neta.png`) |
 | `docs/formacio/mig/modul-5-visor-restringit/img/05-llista-expedients.png` | La referència cadastral, els números d'expedient de la llista i les etiquetes del mapa | Requadres i detecció d'etiquetes |
-| `docs/formacio/mig/modul-5-visor-restringit/img/05-fitxa-expedient.png` | El número d'expedient (títol i camp), el tipus i la descripció del tipus, el número i la data del registre d'entrada, la data d'inici, la referència cadastral i les etiquetes del mapa | Requadres i detecció d'etiquetes |
+| `docs/formacio/mig/modul-5-visor-restringit/img/05-fitxa-expedient.png` | El número d'expedient (títol i camp), l'exercici, el tipus i la descripció del tipus, el número i la data del registre d'entrada, la data d'inici, la referència cadastral i les etiquetes del mapa | Requadres i detecció d'etiquetes |
 
 Les ordres exactes són a l'apartat [Ordres](#ordres).
 
@@ -72,7 +72,8 @@ python tools/difumina.py $D/05-llista-expedients.png --etiquetes 0,100,848,695 $
 
 python tools/difumina.py $D/05-fitxa-expedient.png --etiquetes 0,100,848,695 $V \
   --exclou 62,135,670,636 --exclou 142,200,746,555 --caixa 349,159,443,176 \
-  --caixa 197,205,275,219 --caixa 385,266,445,282 --caixa 385,300,420,318 \
+  --caixa 197,205,275,219 --caixa 385,266,445,282 --caixa 385,283,435,299 \
+  --caixa 385,300,420,318 \
   --caixa 385,317,465,333 --caixa 385,334,490,352 --caixa 385,351,515,367 \
   --caixa 385,369,465,385 --caixa 471,637,547,655 --caixa 583,632,657,652 \
   --caixa 505,683,562,698
